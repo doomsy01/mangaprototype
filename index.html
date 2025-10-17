@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manga Homepage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        /* All CSS styles from the previous version remain the same */
+        :root {
+            --bg-color: #1e1e2a;
+            --sidebar-color: #272738;
+            --card-color: #313144;
+            --card-color-light: #3f3f5a;
+            --primary-color: #8A2BE2; /* A nice purple */
+            --text-color: #E0E0E0;
+            --text-color-light: #A0A0B0;
+            --border-color: #444459;
+            --border-radius: 12px;
+            --sidebar-width: 200px;
+        }
+
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color); }
+        .container { display: flex; }
+        .sidebar { width: var(--sidebar-width); height: 100vh; background-color: var(--sidebar-color); position: fixed; top: 0; left: 0; display: flex; flex-direction: column; padding: 20px; border-right: 1px solid var(--card-color); }
+        .logo-text { font-size: 22px; font-weight: 600; margin-bottom: 40px; padding-left: 10px; }
+        .nav-menu { list-style: none; width: 100%; }
+        .nav-item { margin: 5px 0; }
+        .nav-link { display: flex; align-items: center; gap: 15px; padding: 15px; color: var(--text-color-light); font-size: 16px; font-weight: 500; text-decoration: none; border-radius: var(--border-radius); transition: all 0.3s ease; }
+        .nav-link i { font-size: 22px; }
+        .nav-link.active, .nav-link:hover { background-color: var(--primary-color); color: white; }
+        .main-content { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 20px 40px; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .search-bar { position: relative; width: 60%; }
+        .search-bar i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-color-light); }
+        .search-bar input { width: 100%; padding: 12px 12px 12px 45px; background-color: var(--sidebar-color); border: 1px solid var(--border-color); border-radius: var(--border-radius); color: var(--text-color); font-size: 16px; }
+        .search-bar input:focus { outline: none; border-color: var(--primary-color); }
+        .profile-icon { width: 45px; height: 45px; background-color: var(--card-color); border-radius: 50%; }
+        .content-section { margin-bottom: 40px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .section-title { font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .view-more-btn { background: var(--card-color); color: var(--text-color-light); padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; }
+        .horizontal-scroll-grid { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 15px; }
+        .favorite-card { flex-shrink: 0; border-radius: var(--border-radius); width: 250px; height: 350px; }
+        .favorite-card.detailed { width: 300px; background-color: var(--card-color-light); padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .favorite-card.simple { background-color: var(--card-color); }
+        .fav-card-image { width: 100px; height: 150px; background-color: var(--sidebar-color); border-radius: var(--border-radius); margin-bottom: 10px; }
+        .fav-card-info h3 { font-size: 18px; margin-bottom: 8px; }
+        .fav-card-info p { font-size: 14px; color: var(--text-color-light); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+        .fav-card-label { margin-top: auto; }
+        .label-btn { background-color: var(--primary-color); color: white; padding: 10px 15px; border: none; border-radius: 8px; cursor: pointer; }
+        .manga-cover-card {    
+            flex-shrink: 0; 
+            width: 180px; 
+            height: 260px; 
+            background-color: var(--card-color); 
+            border-radius: var(--border-radius); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .manga-card-link {
+            text-decoration: none; /* Removes the underline from the link */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo-text">🌸 MangaVerse</div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link active"><i class='bx bxs-home-alt-2'></i><span>Home</span></a></li>
+                <li class="nav-item"><a href="library.html" class="nav-link"><i class='bx bxs-collection'></i><span>Library</span></a></li>
+                <li class="nav-item"><a href="accounts.html" class="nav-link"><i class='bx bxs-user-circle'></i><span>Account</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Search">
+                </div>
+                <div class="profile-icon"></div>
+            </header>
+
+            <section class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class='bx bxs-star'></i>Favorites</h2>
+                    <button class="view-more-btn">View More</button>
+                </div>
+                <div class="horizontal-scroll-grid" id="favorites-grid"></div>
+            </section>
+
+            <section class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Popular</h2>
+                </div>
+                 <div class="horizontal-scroll-grid" id="popular-grid"></div>
+            </section>
+
+             <section class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Rankings</h2>
+                </div>
+                 <div class="horizontal-scroll-grid" id="rankings-grid"></div>
+            </section>
+
+        </main>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // --- GET REFERENCES TO THE HTML CONTAINERS ---
+        const popularGrid = document.getElementById('popular-grid');
+        // (Add other grids like rankingsGrid, favoritesGrid here)
+
+        // --- FUNCTION TO GENERATE A MANGA CARD ---
+        function createMangaCoverCard(item) {
+            // Now you can use real data!
+            // Note: We'd typically add an image here too.
+            // For now, let's just show the title for simplicity.
+       return `
+            <a href="details.html?id=${item._id}" class="manga-card-link">
+                <div 
+                    class="manga-cover-card" 
+                    style="background-image: url('${item.imageUrl}')" 
+                    title="${item.title}"
+                ></div>
+            </a>
+        `;
+    }
+
+        // --- FETCH DATA FROM YOUR SERVER AND POPULATE THE PAGE ---
+        async function loadPopularManga() {
+            try {
+                // The URL of your new API endpoint
+                const response = await fetch('http://localhost:3000/api/popular');
+                const popularData = await response.json();
+
+                // Clear any existing content
+                popularGrid.innerHTML = ''; 
+
+                // Populate the grid with data from the server
+                popularData.forEach(item => {
+                    popularGrid.innerHTML += createMangaCoverCard(item);
+                });
+
+            } catch (error) {
+                console.error('Failed to load popular manga:', error);
+                popularGrid.innerHTML = '<p>Could not load manga. Is the server running?</p>';
+            }
+        }
+
+        // Call the function to load the data when the page loads
+        loadPopularManga();
+
+    });
+</script>
+
+</body>
+</html>

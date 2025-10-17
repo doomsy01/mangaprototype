@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        /* CSS Variables for easy theme management */
+        :root {
+            --bg-color: #1e1e2a;
+            --sidebar-color: #272738;
+            --card-color: #313144;
+            --primary-color: #8A2BE2; /* A nice purple */
+            --text-color: #E0E0E0;
+            --text-color-light: #A0A0B0;
+            --border-color: #444459;
+            --border-radius: 12px;
+            --sidebar-width: 200px;
+        }
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* Main Layout using Flexbox */
+        .container {
+            display: flex;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--sidebar-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border-right: 1px solid var(--card-color);
+        }
+        
+        .logo-text {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            padding-left: 10px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            width: 100%;
+        }
+
+        .nav-item {
+            margin: 5px 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            color: var(--text-color-light);
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+        .nav-link i {
+            font-size: 22px;
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            padding: 20px 40px;
+        }
+
+        /* Header (Search Bar, Profile) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .search-bar {
+            position: relative;
+            width: 60%;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-color-light);
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            background-color: var(--sidebar-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            color: var(--text-color);
+            font-size: 16px;
+        }
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .login-btn {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .login-btn:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        /* --- Search Results Section --- */
+        .search-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        .search-title span {
+            font-weight: 400; /* Lighter weight for the query */
+        }
+
+        .search-results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .result-item {
+            display: flex;
+            gap: 20px;
+            background-color: var(--card-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            align-items: center;
+        }
+        
+        .result-image {
+            width: 80px;
+            height: 110px;
+            background-color: var(--sidebar-color);
+            border-radius: var(--border-radius);
+            flex-shrink: 0;
+        }
+
+        .result-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .result-info h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .result-info p {
+            color: var(--text-color-light);
+            font-size: 14px;
+        }
+
+        .result-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-color-light);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        .result-meta i {
+            font-size: 18px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo-text">Logo here</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">
+                        <i class='bx bxs-home-alt-2'></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="library.html" class="nav-link">
+                        <i class='bx bxs-collection'></i>
+                        <span>Library</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="accounts.html" class="nav-link">
+                        <i class='bx bxs-user-circle'></i>
+                        <span>Account</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Test">
+                </div>
+                <button class="login-btn">Login</button>
+            </header>
+
+            <h2 class="search-title">
+                <i class='bx bx-arrow-back'></i>
+                Search results for "<span>test</span>"
+            </h2>
+
+            <div class="search-results-list">
+                <div class="result-item">
+                    <div class="result-image"></div>
+                    <div class="result-info">
+                        <h3>Title</h3>
+                        <p>Description duis aute irure dolor in reprehenderit in voluptate velit.</p>
+                        <div class="result-meta">
+                            <i class='bx bx-time-five'></i>
+                            <span>Today - 23 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-image"></div>
+                    <div class="result-info">
+                        <h3>Another Manga Title</h3>
+                        <p>Description duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</p>
+                        <div class="result-meta">
+                            <i class='bx bx-time-five'></i>
+                            <span>Today - 45 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-image"></div>
+                    <div class="result-info">
+                        <h3>The Final Title</h3>
+                        <p>Description duis aute irure dolor in reprehenderit.</p>
+                        <div class="result-meta">
+                            <i class='bx bx-time-five'></i>
+                            <span>Yesterday - 1:15 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

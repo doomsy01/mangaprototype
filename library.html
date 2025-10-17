@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        /* CSS Variables for easy theme management */
+        :root {
+            --bg-color: #1e1e2a;
+            --sidebar-color: #272738;
+            --card-color: #313144;
+            --card-color-light: #3f3f5a;
+            --primary-color: #8A2BE2; /* A nice purple */
+            --text-color: #E0E0E0;
+            --text-color-light: #A0A0B0;
+            --border-color: #444459;
+            --border-radius: 12px;
+            --sidebar-width: 200px;
+        }
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* Main Layout using Flexbox */
+        .container {
+            display: flex;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--sidebar-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border-right: 1px solid var(--card-color);
+        }
+        
+        .logo-text {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            padding-left: 10px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            width: 100%;
+        }
+
+        .nav-item {
+            margin: 5px 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            color: var(--text-color-light);
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+        .nav-link i {
+            font-size: 22px;
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            padding: 20px 40px;
+        }
+
+        /* Header (Search Bar, Profile) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .search-bar {
+            position: relative;
+            width: 60%;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-color-light);
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            background-color: var(--sidebar-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            color: var(--text-color);
+            font-size: 16px;
+        }
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .profile-icon {
+            width: 45px;
+            height: 45px;
+            background-color: var(--card-color);
+            border-radius: 50%;
+        }
+
+        /* --- Page Title --- */
+        .page-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* --- Favorites Section --- */
+        .favorites-grid {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto; /* For horizontal scroll */
+            padding-bottom: 15px;
+        }
+        
+        .favorite-card {
+            flex-shrink: 0;
+            border-radius: var(--border-radius);
+            width: 250px;
+            height: 350px;
+        }
+
+        .favorite-card.detailed {
+            width: 300px; /* Wider for details */
+            background-color: var(--card-color-light);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .favorite-card.simple {
+             background-color: var(--card-color);
+        }
+        
+        .fav-card-image {
+            width: 100px;
+            height: 150px;
+            background-color: var(--sidebar-color);
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+        }
+        .fav-card-info h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        .fav-card-info p {
+            font-size: 14px;
+            color: var(--text-color-light);
+            line-height: 1.5;
+            /* Clamp text to a few lines */
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .fav-card-label {
+            margin-top: auto; /* Pushes button to bottom */
+        }
+        .label-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- Done Reading Section --- */
+        .done-reading-section {
+            margin-top: 40px;
+        }
+        .done-reading-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        .source-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+        }
+        .source-info-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .source-logo {
+            width: 40px;
+            height: 40px;
+            background-color: var(--sidebar-color);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 600;
+        }
+        .source-info h3 { font-size: 16px; }
+        .source-info p { font-size: 14px; color: var(--text-color-light); }
+        .source-icons { color: var(--text-color-light); }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo-text">🌸 MangaVerse</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class='bx bxs-home-alt-2'></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="library.html" class="nav-link active">
+                        <i class='bx bxs-collection'></i>
+                        <span>Library</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="accounts.html" class="nav-link">
+                        <i class='bx bxs-user-circle'></i>
+                        <span>Account</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Search">
+                </div>
+                <div class="profile-icon"></div>
+            </header>
+
+            <h1 class="page-title">My Library</h1>
+
+            <section class="favorites-section">
+                <h2 class="section-title">Favorites</h2>
+                <div class="favorites-grid">
+                    <div class="favorite-card detailed">
+                        <div class="fav-card-image"></div>
+                        <div class="fav-card-info">
+                            <h3>Title</h3>
+                            <p>dfgfgsfgsfgsfgsfgsfgsfgsfg dsdsdsdsdsdsdsdsdsdsdsdsdsdsdsdsdsds dsddf</p>
+                        </div>
+                        <div class="fav-card-label">
+                            <button class="label-btn">
+                                <span>Label</span>
+                                <i class='bx bx-chevron-down'></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="favorite-card simple"></div>
+                    <div class="favorite-card simple"></div>
+                    <div class="favorite-card simple"></div>
+                    <div class="favorite-card simple"></div>
+                    <div class="favorite-card simple"></div>
+                </div>
+            </section>
+
+            <section class="done-reading-section">
+                <h2 class="section-title">Done reading</h2>
+                <div class="done-reading-grid">
+                    <div class="source-card">
+                        <div class="source-info-wrapper">
+                            <div class="source-logo">A</div>
+                            <div class="source-info">
+                                <h3>Header</h3>
+                                <p>Subhead</p>
+                            </div>
+                        </div>
+                        <div class="source-icons"><i class='bx bx-dots-horizontal-rounded'></i></div>
+                    </div>
+                    <div class="source-card">
+                         <div class="source-info-wrapper">
+                            <div class="source-logo">A</div>
+                            <div class="source-info">
+                                <h3>Header</h3>
+                                <p>Subhead</p>
+                            </div>
+                        </div>
+                        <div class="source-icons"><i class='bx bx-dots-horizontal-rounded'></i></div>
+                    </div>
+                    <div class="source-card">
+                         <div class="source-info-wrapper">
+                            <div class="source-logo">A</div>
+                            <div class="source-info">
+                                <h3>Header</h3>
+                                <p>Subhead</p>
+                            </div>
+                        </div>
+                        <div class="source-icons"><i class='bx bx-dots-horizontal-rounded'></i></div>
+                    </div>
+                     <div class="source-card">
+                        <div class="source-info-wrapper">
+                            <div class="source-logo">A</div>
+                            <div class="source-info">
+                                <h3>Header</h3>
+                                <p>Subhead</p>
+                            </div>
+                        </div>
+                        <div class="source-icons"><i class='bx bx-dots-horizontal-rounded'></i></div>
+                    </div>
+                    </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
